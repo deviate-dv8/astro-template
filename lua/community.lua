@@ -6,6 +6,6 @@
 return {
   "AstroNvim/astrocommunity",
   { import = "astrocommunity.pack.lua" },
-  { import = "astrocommunity.color.nvim-highlight-colors" }
+  { import = "astrocommunity.color.nvim-highlight-colors" },
   -- import/override with your plugins folder
 }
