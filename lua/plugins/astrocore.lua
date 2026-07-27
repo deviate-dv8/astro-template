@@ -61,18 +61,14 @@ return {
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
         ["<Tab>"] = {
-            function()
-              require("astrocore.buffer").nav(vim.v.count1)
-            end,
-            desc = "Next buffer",
-          },
+          function() require("astrocore.buffer").nav(vim.v.count1) end,
+          desc = "Next buffer",
+        },
 
-          ["<S-Tab>"] = {
-            function()
-              require("astrocore.buffer").nav(-vim.v.count1)
-            end,
-            desc = "Previous buffer",
-          },
+        ["<S-Tab>"] = {
+          function() require("astrocore.buffer").nav(-vim.v.count1) end,
+          desc = "Previous buffer",
+        },
         -- mappings seen under group name "Buffer"
         ["<Leader>bd"] = {
           function()
@@ -91,11 +87,11 @@ return {
         -- ["<C-S>"] = false,
       },
       t = {
-  ["<C-x>"] = {
-    "<C-\\><C-n>",
-    desc = "Exit terminal mode",
-  },
-},
+        ["<C-x>"] = {
+          "<C-\\><C-n>",
+          desc = "Exit terminal mode",
+        },
+      },
     },
   },
 }
