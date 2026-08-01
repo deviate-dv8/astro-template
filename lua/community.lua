@@ -9,5 +9,7 @@ return {
   { import = "astrocommunity.color.nvim-highlight-colors" },
   { import = "astrocommunity.pack.typescript-all-in-one" },
   { import = "astrocommunity.pack.vue" },
+  { import = "astrocommunity.docker.lazydocker" },
+  { import = "astrocommunity.pack.docker" },
   -- import/override with your plugins folder
 }
