@@ -57,7 +57,30 @@ return {
       n = {
         -- second key is the lefthand side of the map
 
-        -- navigate buffer tabs
+        -- tmux-aware split/pane navigation (overrides AstroNvim's <C-w> bindings)
+        ["<C-H>"] = { "<Cmd>TmuxNavigateLeft<CR>", desc = "Move to left split/pane" },
+        ["<C-J>"] = { "<Cmd>TmuxNavigateDown<CR>", desc = "Move to below split/pane" },
+        ["<C-K>"] = { "<Cmd>TmuxNavigateUp<CR>", desc = "Move to above split/pane" },
+        ["<C-L>"] = { "<Cmd>TmuxNavigateRight<CR>", desc = "Move to right split/pane" },
+        ["<C-\\>"] = { "<Cmd>TmuxNavigatePrevious<CR>", desc = "Move to previous split/pane" },
+
+        -- navigate nvim tabpages
+        ["<C-A-.>"] = { function() vim.cmd.tabnext() end, desc = "Next tab" },
+        ["<C-A-,>"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" },
+
+        -- tabpage management (<Leader>T)
+        ["<Leader>T"] = { desc = "Tabs" },
+        ["<Leader>Tn"] = { "<Cmd>tabnew<CR>", desc = "New tab" },
+        ["<Leader>Tc"] = { "<Cmd>tabclose<CR>", desc = "Close tab" },
+        ["<Leader>To"] = { "<Cmd>tabonly<CR>", desc = "Close other tabs" },
+        ["<Leader>Tp"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" },
+        ["<Leader>T]"] = { function() vim.cmd.tabnext() end, desc = "Next tab" },
+        ["<Leader>Tf"] = { "<Cmd>tabfirst<CR>", desc = "First tab" },
+        ["<Leader>Tl"] = { "<Cmd>tablast<CR>", desc = "Last tab" },
+        ["<Leader>T>"] = { "<Cmd>tabmove +1<CR>", desc = "Move tab right" },
+        ["<Leader>T<"] = { "<Cmd>tabmove -1<CR>", desc = "Move tab left" },
+
+        -- navigate buffers
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
         ["<Tab>"] = {
@@ -86,7 +109,19 @@ return {
         -- setting a mapping to false will disable it
         -- ["<C-S>"] = false,
       },
+      i = {
+        ["<C-H>"] = { "<Cmd>TmuxNavigateLeft<CR>", desc = "Move to left split/pane" },
+        ["<C-J>"] = { "<Cmd>TmuxNavigateDown<CR>", desc = "Move to below split/pane" },
+        ["<C-K>"] = { "<Cmd>TmuxNavigateUp<CR>", desc = "Move to above split/pane" },
+        ["<C-L>"] = { "<Cmd>TmuxNavigateRight<CR>", desc = "Move to right split/pane" },
+        ["<C-A-.>"] = { function() vim.cmd.tabnext() end, desc = "Next tab" },
+        ["<C-A-,>"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" },
+      },
       t = {
+        ["<C-H>"] = { "<Cmd>TmuxNavigateLeft<CR>", desc = "Move to left split/pane" },
+        ["<C-J>"] = { "<Cmd>TmuxNavigateDown<CR>", desc = "Move to below split/pane" },
+        ["<C-K>"] = { "<Cmd>TmuxNavigateUp<CR>", desc = "Move to above split/pane" },
+        ["<C-L>"] = { "<Cmd>TmuxNavigateRight<CR>", desc = "Move to right split/pane" },
         ["<C-x>"] = {
           "<C-\\><C-n>",
           desc = "Exit terminal mode",
